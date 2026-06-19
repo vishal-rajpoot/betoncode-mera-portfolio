@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { projects } from '@/lib/portfolio-data'
@@ -17,7 +17,7 @@ export function Projects() {
 
       <div className="flex flex-col gap-6">
         {projects.map((p, i) => (
-          <motion.article
+          <m.article
             key={p.title}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -86,7 +86,7 @@ export function Projects() {
                 </ul>
               </div>
             </div>
-          </motion.article>
+          </m.article>
         ))}
       </div>
     </section>

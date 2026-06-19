@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Space_Grotesk, Inter, Geist_Mono } from 'next/font/google'
+import { MotionProvider } from '@/components/motion/motion-provider'
 import './globals.css'
 
 const spaceGrotesk = Space_Grotesk({
@@ -62,7 +63,7 @@ export default function RootLayout({
       className={`dark ${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable}`}
     >
       <body className="bg-background font-sans antialiased">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

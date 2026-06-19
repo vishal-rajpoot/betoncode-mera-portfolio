@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { m, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, ShieldCheck, Zap, Wallet } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/motion/reveal'
@@ -33,17 +33,41 @@ const initialTxns: Txn[] = [
 
 export function FinTech() {
   const [txns, setTxns] = useState<Txn[]>(initialTxns)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
     let id = 4
-    const interval = setInterval(() => {
-      setTxns((prev) => [makeTxn(id++), ...prev].slice(0, 5))
-    }, 1900)
-    return () => clearInterval(interval)
+    let interval: ReturnType<typeof setInterval> | null = null
+    const start = () => {
+      if (interval) return
+      interval = setInterval(() => {
+        setTxns((prev) => [makeTxn(id++), ...prev].slice(0, 5))
+      }, 1900)
+    }
+    const stop = () => {
+      if (interval) clearInterval(interval)
+      interval = null
+    }
+    // Only mutate state (and trigger layout animations) while on screen.
+    const io = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      { rootMargin: '0px' },
+    )
+    io.observe(el)
+    return () => {
+      stop()
+      io.disconnect()
+    }
   }, [])
 
   return (
-    <section id="fintech" className="relative overflow-hidden border-y border-border bg-card/30">
+    <section
+      ref={sectionRef}
+      id="fintech"
+      className="relative overflow-hidden border-y border-border bg-card/30"
+    >
       <div className="grid-lines absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
       <div className="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
         <SectionHeading
@@ -93,7 +117,7 @@ export function FinTech() {
               <div className="flex flex-col gap-2.5">
                 <AnimatePresence initial={false} mode="popLayout">
                   {txns.map((t) => (
-                    <motion.div
+                    <m.div
                       key={t.id}
                       layout
                       initial={{ opacity: 0, y: -16, scale: 0.98 }}
@@ -119,7 +143,7 @@ export function FinTech() {
                           {t.ms}ms
                         </p>
                       </div>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </AnimatePresence>
               </div>

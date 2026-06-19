@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Globe, Boxes, Database, Radio, Eye, GitBranch } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { StaggerGroup, StaggerItem } from '@/components/motion/reveal'
@@ -51,7 +51,7 @@ export function Infrastructure() {
       <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {layers.map((layer) => (
           <StaggerItem key={layer.title}>
-            <motion.div
+            <m.div
               whileHover={{ y: -6 }}
               transition={{ type: 'spring', stiffness: 300, damping: 24 }}
               className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6"
@@ -77,7 +77,7 @@ export function Infrastructure() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           </StaggerItem>
         ))}
       </StaggerGroup>

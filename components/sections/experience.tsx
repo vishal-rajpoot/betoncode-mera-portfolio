@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { m, useScroll, useSpring } from 'framer-motion'
 import { SectionHeading } from '@/components/section-heading'
 import { experiences } from '@/lib/portfolio-data'
 
@@ -26,14 +26,14 @@ export function Experience() {
         {/* base line */}
         <div className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-border sm:left-[15px]" />
         {/* animated progress line */}
-        <motion.div
+        <m.div
           style={{ scaleY }}
           className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px origin-top bg-gradient-to-b from-primary to-secondary sm:left-[15px]"
         />
 
         <div className="flex flex-col gap-12">
           {experiences.map((exp, i) => (
-            <motion.article
+            <m.article
               key={exp.company}
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -79,7 +79,7 @@ export function Experience() {
                   ))}
                 </div>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

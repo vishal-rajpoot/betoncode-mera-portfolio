@@ -1,14 +1,15 @@
 'use client'
 
-import { motion, type Variants } from 'framer-motion'
+import { m, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
 
+// Animate only opacity + transform (compositor-friendly). Animating `filter:
+// blur` here forced a repaint on every revealed element across the whole page.
 const variants: Variants = {
-  hidden: { opacity: 0, y: 28, filter: 'blur(8px)' },
+  hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   },
 }
@@ -24,7 +25,7 @@ export function Reveal({
   className?: string
   as?: 'div' | 'span' | 'li'
 }) {
-  const MotionTag = motion[as]
+  const MotionTag = m[as]
   return (
     <MotionTag
       className={className}
@@ -49,7 +50,7 @@ export function StaggerGroup({
   stagger?: number
 }) {
   return (
-    <motion.div
+    <m.div
       className={className}
       initial="hidden"
       whileInView="visible"
@@ -60,7 +61,7 @@ export function StaggerGroup({
       }}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -72,8 +73,8 @@ export function StaggerItem({
   className?: string
 }) {
   return (
-    <motion.div className={className} variants={variants}>
+    <m.div className={className} variants={variants}>
       {children}
-    </motion.div>
+    </m.div>
   )
 }

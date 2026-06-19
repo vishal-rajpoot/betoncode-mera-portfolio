@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import {
   Layout,
   Server,
@@ -38,7 +38,7 @@ export function Expertise() {
           const Icon = icons[group.title] ?? Layout
           return (
             <StaggerItem key={group.title}>
-              <motion.div
+              <m.div
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 24 }}
                 className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6"
@@ -62,7 +62,7 @@ export function Expertise() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </m.div>
             </StaggerItem>
           )
         })}

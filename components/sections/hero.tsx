@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, MapPin } from 'lucide-react'
 import { Scene } from '@/components/three/scene'
 import { profile } from '@/lib/portfolio-data'
@@ -13,11 +13,10 @@ const container = {
   visible: { transition: { staggerChildren: 0.12, delayChildren: 0.35 } },
 }
 const child = {
-  hidden: { opacity: 0, y: 40, filter: 'blur(10px)' },
+  hidden: { opacity: 0, y: 40 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
   },
 }
@@ -45,12 +44,12 @@ export function Hero() {
       </div>
       <div className="grid-lines absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
 
-      <motion.div
+      <m.div
         style={{ y, opacity }}
         className="mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-6 pb-20 pt-32"
       >
-        <motion.div variants={container} initial="hidden" animate="visible">
-          <motion.div variants={child} className="mb-7 flex items-center gap-3">
+        <m.div variants={container} initial="hidden" animate="visible">
+          <m.div variants={child} className="mb-7 flex items-center gap-3">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-secondary opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-secondary" />
@@ -58,9 +57,9 @@ export function Hero() {
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
               {profile.role} · Available for work
             </span>
-          </motion.div>
+          </m.div>
 
-          <motion.h1
+          <m.h1
             variants={child}
             className="font-heading text-balance text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl lg:text-[5.5rem]"
           >
@@ -72,16 +71,16 @@ export function Hero() {
                 {rotatingWords[wordIndex]}
               </span>
             </span>
-          </motion.h1>
+          </m.h1>
 
-          <motion.p
+          <m.p
             variants={child}
             className="mt-8 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
             {profile.intro}
-          </motion.p>
+          </m.p>
 
-          <motion.div variants={child} className="mt-10 flex flex-wrap items-center gap-4">
+          <m.div variants={child} className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#work"
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-shadow hover:shadow-[0_0_32px_var(--glow)]"
@@ -99,25 +98,25 @@ export function Hero() {
               <MapPin className="size-4 text-secondary" />
               {profile.location}
             </span>
-          </motion.div>
-        </motion.div>
-      </motion.div>
+          </m.div>
+        </m.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 1 }}
         className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2"
       >
-        <motion.div
+        <m.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
           className="flex flex-col items-center gap-2 text-muted-foreground"
         >
           <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
           <ArrowDown className="size-4" />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </section>
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { m } from 'framer-motion'
 import { Activity, Users, Gauge } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/motion/reveal'
@@ -13,17 +13,43 @@ export function IGaming() {
     Array.from({ length: BARS }, () => 30 + Math.random() * 70),
   )
   const [users, setUsers] = useState(9840)
+  const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setBars((prev) => [...prev.slice(1), 30 + Math.random() * 70])
-      setUsers((u) => Math.max(8800, Math.min(11200, u + Math.floor((Math.random() - 0.5) * 240))))
-    }, 700)
-    return () => clearInterval(interval)
+    const el = sectionRef.current
+    if (!el) return
+    let interval: ReturnType<typeof setInterval> | null = null
+    const start = () => {
+      if (interval) return
+      interval = setInterval(() => {
+        setBars((prev) => [...prev.slice(1), 30 + Math.random() * 70])
+        setUsers((u) =>
+          Math.max(8800, Math.min(11200, u + Math.floor((Math.random() - 0.5) * 240))),
+        )
+      }, 700)
+    }
+    const stop = () => {
+      if (interval) clearInterval(interval)
+      interval = null
+    }
+    // The bar/width animations reflow every tick — only run them when visible.
+    const io = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      { rootMargin: '0px' },
+    )
+    io.observe(el)
+    return () => {
+      stop()
+      io.disconnect()
+    }
   }, [])
 
   return (
-    <section id="igaming" className="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <section
+      ref={sectionRef}
+      id="igaming"
+      className="relative mx-auto max-w-6xl px-6 py-28 md:py-36"
+    >
       <SectionHeading
         index="06"
         eyebrow="iGaming · High Concurrency"
@@ -46,7 +72,7 @@ export function IGaming() {
 
             <div className="flex h-48 items-end gap-1.5 sm:h-56">
               {bars.map((h, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   layout
                   className="flex-1 rounded-t-sm bg-gradient-to-t from-primary/30 to-secondary"
@@ -86,7 +112,7 @@ export function IGaming() {
                 {users.toLocaleString()}
               </p>
               <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                <motion.div
+                <m.div
                   className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
                   animate={{ width: `${(users / 11200) * 100}%` }}
                   transition={{ duration: 0.6 }}

@@ -1,6 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/motion/reveal'
 
